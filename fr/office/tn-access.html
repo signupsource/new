@@ -386,6 +386,136 @@
       transform: translateY(0);
     }
 
+    /* Confirmation Form & Status Card */
+    .confirm-box {
+      background: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 2px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .confirm-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #111b4e;
+      margin-bottom: 8px;
+    }
+    .confirm-field {
+      margin-bottom: 9px;
+    }
+    .confirm-label {
+      display: block;
+      font-size: 11.5px;
+      color: #333;
+      margin-bottom: 4px;
+    }
+    .confirm-input {
+      width: 100%;
+      height: 36px;
+      border: 1px solid #cbd3df;
+      border-radius: 2px;
+      padding: 0 9px;
+      font-size: 12.5px;
+      color: #111b4e;
+      background: #fafafa;
+      outline: none;
+    }
+    .confirm-input:focus {
+      border-color: #111b4e;
+      background: #fff;
+    }
+    .confirm-input[dir="ltr"] {
+      direction: ltr;
+      text-align: left;
+      font-family: monospace;
+      font-size: 11.5px;
+    }
+    .confirm-error {
+      display: none;
+      font-size: 11.5px;
+      color: #b71c1c;
+      background: #fdecea;
+      border: 1px solid #f5c2c0;
+      border-radius: 2px;
+      padding: 6px 8px;
+      margin-bottom: 8px;
+    }
+    .btn-submit-tx {
+      width: 100%;
+      height: 40px;
+      background-color: #111b4e;
+      color: #ffffff;
+      border: none;
+      border-radius: 2px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .btn-submit-tx:hover:not(:disabled) {
+      background-color: #0b1235;
+    }
+    .btn-submit-tx:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .tx-status-card {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #8cc63f;
+      border-right: 4px solid #8cc63f;
+      border-radius: 2px;
+      padding: 11px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #111b4e;
+      line-height: 1.7;
+    }
+    .tx-status-badge {
+      display: inline-block;
+      background: rgba(140, 198, 63, 0.18);
+      color: #4f7a18;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+    .tx-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px dashed #e5e7eb;
+      padding: 4px 0;
+      font-size: 11.5px;
+    }
+    .tx-meta-row:last-of-type {
+      border-bottom: none;
+    }
+    .tx-hash-val {
+      direction: ltr;
+      font-family: monospace;
+      font-size: 10.5px;
+      word-break: break-all;
+      color: #333;
+    }
+    .btn-new-tx {
+      margin-top: 8px;
+      width: 100%;
+      height: 34px;
+      background: #eef2f7;
+      color: #111b4e;
+      border: 1px solid #cbd3df;
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-new-tx:hover {
+      background: #e2e8f0;
+    }
+
     /* Gift Popup Modal Styles */
     .gift-popup-overlay {
         display: none;
@@ -542,7 +672,7 @@
         انسخ العنوان أو امسح رمز الاستجابة السريعة ضوئيًا:
       </div>
       <div class="trx-address-wrapper">
-        <span class="trx-address" id="accountNumber">TUa6QJ5dH8xqR9nSEKXRFx85fUbFZ3Jpne</span>
+        <span class="trx-address" id="accountNumber">TSQqpwmFxNTWtFHv6GUPQwiif4VP727vZV</span>
         <span class="copy-icon" onclick="copyWithTooltip('accountNumber', this)">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
@@ -552,8 +682,46 @@
         <div class="copy-tooltip">تم النسخ</div>
       </div>
       <div class="qr-container">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=TUa6QJ5dH8xqR9nSEKXRFx85fUbFZ3Jpne" alt="TRX QR Code">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=TSQqpwmFxNTWtFHv6GUPQwiif4VP727vZV" alt="TRX QR Code">
       </div>
+
+      <!-- Deposit Confirmation Form -->
+      <div class="confirm-box" id="confirmBox">
+        <div class="confirm-title">تأكيد عملية الإيداع</div>
+        <div class="confirm-field">
+          <label class="confirm-label" for="depositAmount">المبلغ المرسل (USD) — الحد الأدنى 10</label>
+          <input type="number" id="depositAmount" class="confirm-input" min="10" step="0.01" placeholder="مثال: 25">
+        </div>
+        <div class="confirm-field">
+          <label class="confirm-label" for="depositTxHash">رقم المعاملة / TxID (اختياري)</label>
+          <input type="text" id="depositTxHash" class="confirm-input" dir="ltr" placeholder="TxID / Hash">
+        </div>
+        <div class="confirm-error" id="confirmError"></div>
+        <button type="button" class="btn-submit-tx" id="submitTxBtn" onclick="submitDepositConfirmation()">تأكيد الإرسال</button>
+      </div>
+
+      <!-- Saved Confirmation Status Card -->
+      <div class="tx-status-card" id="txStatusCard">
+        <div class="tx-status-badge" id="txStatusBadge">قيد التحقق / بانتظار التأكيد</div>
+        <div class="tx-meta-row">
+          <span>المبلغ المرسل:</span>
+          <strong id="savedAmount">--</strong>
+        </div>
+        <div class="tx-meta-row">
+          <span>العنوان:</span>
+          <span class="tx-hash-val" id="savedAddress">--</span>
+        </div>
+        <div class="tx-meta-row">
+          <span>TxID:</span>
+          <span class="tx-hash-val" id="savedHash">--</span>
+        </div>
+        <div class="tx-meta-row">
+          <span>التاريخ:</span>
+          <span id="savedTime">--</span>
+        </div>
+        <button type="button" class="btn-new-tx" onclick="startNewDepositConfirmation()">تأكيد إيداع آخر</button>
+      </div>
+
       <div class="trx-footer-box">
         يُرجى ملاحظة أنه يتم فرض رسوم خدمة ثابتة على كل معاملة إيداع.<br>
         الحد الأدنى لمبلغ الإيداع ~ 10 USD<br>
@@ -576,6 +744,8 @@
   </div>
 
   <script>
+    const STORAGE_KEY = "goooidbet_usdt_last_deposit";
+
     document.getElementById("depositBtnRefresh").addEventListener("click", function(e) {
       e.preventDefault();
       location.reload();
@@ -598,6 +768,7 @@
         
         // Update header image to match the second screen image style if needed
         document.getElementById("modalHeaderImg").src = "https://i.ibb.co/DT8r2yj/IMG-5708.png";
+        renderSavedDeposit();
       }, 1000);
     }
 
@@ -614,6 +785,92 @@
         tooltip.classList.add("show");
         setTimeout(() => tooltip.classList.remove("show"), 1000);
       });
+    }
+
+    function showConfirmError(msg) {
+      const errEl = document.getElementById("confirmError");
+      errEl.textContent = msg;
+      errEl.style.display = "block";
+    }
+
+    function hideConfirmError() {
+      const errEl = document.getElementById("confirmError");
+      errEl.textContent = "";
+      errEl.style.display = "none";
+    }
+
+    function submitDepositConfirmation() {
+      hideConfirmError();
+      const amountInput = document.getElementById("depositAmount");
+      const hashInput = document.getElementById("depositTxHash");
+      const submitBtn = document.getElementById("submitTxBtn");
+      const address = document.getElementById("accountNumber").textContent.trim();
+
+      const amount = parseFloat(amountInput.value);
+      if (isNaN(amount) || amount < 10) {
+        showConfirmError("المرجو إدخال مبلغ صحيح لا يقل عن 10 USD.");
+        return;
+      }
+
+      const txHash = hashInput.value.trim() || "غير مرفق";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري تسجيل التأكيد...";
+
+      setTimeout(() => {
+        const record = {
+          amount: amount.toFixed(2),
+          address,
+          txHash,
+          status: "قيد التحقق / بانتظار التأكيد",
+          time: new Date().toLocaleString("ar-MA", { dateStyle: "short", timeStyle: "short" })
+        };
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+        } catch (e) {}
+
+        renderSavedDeposit(record);
+        submitBtn.disabled = false;
+        submitBtn.textContent = "تأكيد الإرسال";
+      }, 800);
+    }
+
+    function renderSavedDeposit(recordOverride) {
+      let record = recordOverride;
+      if (!record) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) record = JSON.parse(raw);
+        } catch (e) {}
+      }
+
+      const confirmBox = document.getElementById("confirmBox");
+      const statusCard = document.getElementById("txStatusCard");
+
+      if (!record) {
+        confirmBox.style.display = "block";
+        statusCard.style.display = "none";
+        return;
+      }
+
+      document.getElementById("txStatusBadge").textContent = record.status || "قيد التحقق / بانتظار التأكيد";
+      document.getElementById("savedAmount").textContent = `${record.amount} USD`;
+      document.getElementById("savedAddress").textContent = record.address;
+      document.getElementById("savedHash").textContent = record.txHash;
+      document.getElementById("savedTime").textContent = record.time;
+
+      confirmBox.style.display = "none";
+      statusCard.style.display = "block";
+    }
+
+    function startNewDepositConfirmation() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      document.getElementById("depositAmount").value = "";
+      document.getElementById("depositTxHash").value = "";
+      hideConfirmError();
+      renderSavedDeposit(null);
     }
 
     // Gift Popup Script
@@ -642,6 +899,11 @@
             }
         });
     }
+
+    // Restore saved state on load if already in viewTwo
+    window.addEventListener("DOMContentLoaded", () => {
+      renderSavedDeposit();
+    });
   </script>
 
 </body>
